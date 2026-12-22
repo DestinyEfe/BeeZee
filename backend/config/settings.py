@@ -34,6 +34,9 @@ INSTALLED_APPS = [
     'drf_spectacular',
     'users',
     'companies',
+    'jobs',
+    'profiles',
+    'job_applications'
 ]
 
 AUTH_USER_MODEL = "users.User"

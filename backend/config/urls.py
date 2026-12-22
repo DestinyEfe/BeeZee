@@ -9,6 +9,7 @@ urlpatterns = [
     path('api-auth/', include('rest_framework.urls')),
     path("api/auth/", include("users.urls")),
     path('api/companies/', include('companies.urls')),
+    path('api/jobs/', include('jobs.urls')),
     
     # ...
     path("api/schema/", SpectacularAPIView.as_view(), name="schema"),

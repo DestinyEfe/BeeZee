@@ -39,8 +39,9 @@ class CompanyDetailView(generics.RetrieveUpdateDestroyAPIView):
 
 
 class CompanyMemberListCreateView(generics.ListCreateAPIView):
-    serializer_class = CompanyMemberAddSerializer
     permission_classes = [IsAuthenticated, IsCompanyAdmin]
+    serializer_class = CompanyMemberAddSerializer
+    
 
     def get_company(self):
         company_pk = self.kwargs['pk']
@@ -62,7 +63,7 @@ class CompanyMemberListCreateView(generics.ListCreateAPIView):
         serializer.save(company=company)
 
 class CompanyMemberRetrieveDestroyView(generics.RetrieveUpdateDestroyAPIView):
-    permission_class = [IsAuthenticated, IsCompanyAdmin]
+    permission_classes = [IsAuthenticated, IsCompanyAdmin]
     serializer_class = CompanyMemberSerializer
 
     lookup_field = 'user_id'
